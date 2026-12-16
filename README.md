@@ -1,5 +1,7 @@
 # AI SMART
 
+[Mở trang web AI SMART](https://lemy57671-blip.github.io/K23/)
+
 **Sân chơi tư duy** là dự án tiếng Việt cho môn Kỹ năng giao tiếp và làm việc nhóm. Người dùng có thể bắt đầu với The Mirror, khám phá công nghệ, cân nhắc các lựa chọn có trách nhiệm và vận dụng kiến thức qua năm ngã rẽ trong AI DRIVE.
 
 ## Chạy trên máy

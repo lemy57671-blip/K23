@@ -85,11 +85,11 @@ export function ThinkingObject() {
     <span className="stage-cross stage-cross--top" aria-hidden="true">+</span><span className="stage-cross stage-cross--bottom" aria-hidden="true">+</span>
     <div className="object-shadow" aria-hidden="true" />
     <picture className={`object-fallback ${live && ready ? 'object-fallback--hidden' : ''}`}>
-      <source srcSet="/images/thinking-object.webp" type="image/webp" />
-      <img src="/images/thinking-fallback.svg" alt="Hai vòng gốm xanh và trắng đan vào nhau, bên cạnh một viên cầu xanh chanh" width="640" height="540" onError={(event) => {
+      <source srcSet={`${import.meta.env.BASE_URL}images/thinking-object.webp`} type="image/webp" />
+      <img src={`${import.meta.env.BASE_URL}images/thinking-fallback.svg`} alt="Hai vòng gốm xanh và trắng đan vào nhau, bên cạnh một viên cầu xanh chanh" width="640" height="540" onError={(event) => {
         const picture = event.currentTarget.parentElement
         picture?.querySelector('source')?.remove()
-        event.currentTarget.src = '/images/thinking-fallback.svg'
+        event.currentTarget.src = `${import.meta.env.BASE_URL}images/thinking-fallback.svg`
       }} />
     </picture>
     {live && <div className={`object-canvas ${ready ? 'object-canvas--ready' : ''}`} aria-hidden="true">

@@ -67,7 +67,7 @@ export default function Home() {
           <ActionLink to={paths.game}>Cầm lái ngay</ActionLink>
         </div>
         <div className="drive-home-bay">
-          <img src="/images/ai-drive.webp" width="1050" height="800" loading="lazy" alt="Xe đồ chơi xanh cobalt trên một đoạn đường lơ lửng" />
+          <img src={`${import.meta.env.BASE_URL}images/ai-drive.webp`} width="1050" height="800" loading="lazy" alt="Xe đồ chơi xanh cobalt trên một đoạn đường lơ lửng" />
         </div>
       </div>
     </section>

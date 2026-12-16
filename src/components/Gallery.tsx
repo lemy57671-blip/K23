@@ -20,7 +20,7 @@ export function Gallery() {
     </div>
     <ul className="gallery-track" ref={list} aria-label="Ứng dụng AI hằng ngày" tabIndex={0}>
       {uses.map((item) => <li key={item.title}><figure>
-        <div className="gallery-image"><img src={item.image} alt={item.alt} loading="lazy" width="540" height="370" /></div>
+        <div className="gallery-image"><img src={`${import.meta.env.BASE_URL}${item.image.slice(1)}`} alt={item.alt} loading="lazy" width="540" height="370" /></div>
         <figcaption><h3>{item.title}</h3><p>{item.caption}</p></figcaption>
       </figure></li>)}
     </ul>

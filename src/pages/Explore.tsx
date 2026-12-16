@@ -55,7 +55,7 @@ export default function Explore() {
     <section id="ai-la-gi" className="wrap section-space page-intro"><h2>AI là gì?</h2><p>Trí tuệ nhân tạo là các hệ thống máy tính có thể thực hiện một số nhiệm vụ như nhận dạng hình ảnh, dự đoán hoặc tạo văn bản. Khả năng của chúng phụ thuộc vào dữ liệu, cách xây dựng và cách bạn sử dụng.</p></section>
     <Flow />
     <section id="ung-dung-ai" className="wrap section-space explore-apps">
-      <img src="/images/study.webp" alt="Nhóm sinh viên học và trò chuyện ngoài trời" loading="lazy" width="540" height="470" />
+      <img src={`${import.meta.env.BASE_URL}images/study.webp`} alt="Nhóm sinh viên học và trò chuyện ngoài trời" loading="lazy" width="540" height="470" />
       <div><h2>Thử trong đời sống.</h2><div className="detail-list">{applications.map(([title, copy]) => <details className="disclosure" key={title}><summary>{title}</summary><p>{copy}</p></details>)}</div></div>
     </section>
     <div className="banded"><ToolLibrary /></div>

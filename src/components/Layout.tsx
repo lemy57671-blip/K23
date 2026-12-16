@@ -11,7 +11,7 @@ const links = [
 ] as const
 
 function Wordmark() {
-  return <Link to="/" className="wordmark" aria-label="AI SMART — Trang chủ"><img src="/mark.svg" width="35" height="35" alt="" /><span>AI<span className="wordmark-gap">SMART</span><span className="brand-dot">.</span></span></Link>
+  return <Link to="/" className="wordmark" aria-label="AI SMART — Trang chủ"><img src={`${import.meta.env.BASE_URL}mark.svg`} width="35" height="35" alt="" /><span>AI<span className="wordmark-gap">SMART</span><span className="brand-dot">.</span></span></Link>
 }
 
 export function Layout({ children }: { children: ReactNode }) {

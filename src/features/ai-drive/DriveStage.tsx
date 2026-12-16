@@ -15,7 +15,7 @@ class GraphicsBoundary extends Component<{ children: ReactNode; fail: () => void
 function DriveFallback({ phase, lane, correct, selected }: { phase: Phase; lane?: Lane; correct: boolean; selected?: Lane }) {
   const outcome = lane === undefined ? 'none' : correct ? 'reward' : 'mud'
   return <div className="drive-flat" aria-hidden="true" data-flat-phase={phase} data-flat-lane={lane ?? selected ?? 1} data-flat-correct={correct}>
-    <img src="/images/ai-drive.webp" width="1050" height="800" alt="" className="drive-flat-poster" />
+    <img src={`${import.meta.env.BASE_URL}images/ai-drive.webp`} width="1050" height="800" alt="" className="drive-flat-poster" />
     <div className="drive-map">
       <div className="drive-map-road" />
       <div className="drive-map-exit drive-map-exit--left" /><div className="drive-map-exit drive-map-exit--right" />

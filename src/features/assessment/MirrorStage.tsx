@@ -56,7 +56,7 @@ export function MirrorStage({ world, reduced, paused, busy, onToggle, revision }
       <span className="mirror-plot mirror-plot--b">+</span>
       <div className="mirror-contact" />
     </div>
-    <img className="mirror-poster" src="/images/the-mirror.webp" width="760" height="760" alt="" />
+    <img className="mirror-poster" src={`${import.meta.env.BASE_URL}images/the-mirror.webp`} width="760" height="760" alt="" />
     {live && <div className="mirror-render" aria-hidden="true">
       <MirrorBoundary onFailure={() => setFailed(true)}>
         <Suspense fallback={null}>

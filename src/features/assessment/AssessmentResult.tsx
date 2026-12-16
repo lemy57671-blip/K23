@@ -41,7 +41,9 @@ export function AssessmentResult({ score, world, quiet, onRestart }: { score: Sc
       <MirrorDimensions score={score} />
       <div className="wrap mirror-result-notes">
         <div className="mirror-notes-column">
-          <AnalysisConsent state={state} waiting={waitingToRetry} onAnalyze={analyze} onCancel={cancel} />
+          {import.meta.env.MODE === 'pages'
+            ? <h2 id="analysis-consent-title">Gợi ý theo kết quả của bạn</h2>
+            : <AnalysisConsent state={state} waiting={waitingToRetry} onAnalyze={analyze} onCancel={cancel} />}
           <details className="mirror-analysis-notes">
             <summary>Điểm mạnh và điều cần chú ý</summary>
             <h3 id="analysis-strengths" data-analysis-reveal>Điểm mạnh của bạn</h3>
