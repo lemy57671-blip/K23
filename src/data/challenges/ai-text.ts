@@ -1,0 +1,43 @@
+import type { Question } from '../questions.ts'
+
+const samples = [
+  ['lane', 'Miêu tả · Con ngõ', 'Từ cửa nhà, con ngõ chỉ rộng chừng hai sải tay. Trưa lên, mùi cơm mới theo gió lùa qua hàng rào. Một con mèo nằm vắt mình trên bậc gạch, thỉnh thoảng nhấc đầu nhìn bóng người rồi lại ngủ. Ven tường, mấy cây rau húng im lìm dưới một vệt nắng.'],
+  ['ferry', 'Miêu tả · Bến đò', 'Bến đò buổi sớm chưa có khách. Trên mép nước, sợi dây buộc thuyền chùng xuống rồi căng lên theo từng nhịp sóng. Người lái đò múc nước mưa đọng trong khoang, đổ từng gáo qua mạn. Từ bờ bên kia, tiếng chổi quét sân nghe rõ hơn cả tiếng chim.'],
+  ['tea', 'Miêu tả · Ấm trà', 'Ấm trà nhỏ, quai đã ngả màu, đặt vừa trong lòng bàn tay. Khi rót, nước thoát ra thành một dòng mảnh, không hề văng. Bên trong chén, vài mẩu lá chìm dần, để lại trên mặt nước một khoảng trong màu hổ phách. Ông đặt ấm xuống đĩa rồi đẩy chén về phía khách.'],
+  ['bus', 'Miêu tả · Chiều thành phố', 'Viền kính xe buýt rung khe khẽ mỗi lần xe qua ổ gà. Mấy cô học trò đứng tránh nắng dưới bóng một tấm biển. Đèn đỏ đổi màu, hàng xe lại chảy qua ngã tư. Trong tiếng máy và còi, người bán bánh ở góc đường vẫn chậm rãi gấp mép từng tờ giấy.'],
+  ['jar', 'Truyện ngắn · Chia sẻ', 'Bà chủ quán sai thằng nhỏ gánh nước. Đến đầu ngõ, thấy nhà bên để thau không, nó rót sang một ít rồi mới về. Bà nhìn hai thùng, biết ngay nước chẳng đầy như mọi bữa. Chưa kịp hỏi, bà đã nghe người góa phụ ngoài sân gọi vào xin gửi trả một rổ khoai.'],
+  ['invitation', 'Truyện ngắn · Tình bạn', 'Đến bữa cơm, ông lục mãi trong chạn chỉ được hai quả trứng. Bạn cũ ngồi ngoài hè hỏi có gì giúp không. Ông bảo nhóm bếp hộ, rồi hai người vừa nấu vừa kể chuyện cái giếng đã lấp ngoài đình. Cơm canh dọn xong, cả hai mới nhớ chẳng ai biết hôm nay là ngày giỗ của ai.'],
+  ['errand', 'Truyện ngắn · Lời hứa', 'Cậu học việc được gửi đi mua một cuộn dây. Đường về, cậu dừng ngắm chiếc diều mắc trên cành bàng, quên cả trời đang tối. Về tới nơi, thầy không quở. Ông đưa cho cậu một ngọn đèn rồi chỉ chiếc ghế chưa buộc xong. Cậu bưng đèn ra hiên, tự ngồi xuống làm nốt.'],
+  ['notebook', 'Truyện ngắn · Món đồ cũ', 'Linh tìm được một quyển sổ trong hộc bàn thư viện. Ở trang cuối, ai đó vẽ sơ đồ đường đến căng tin bằng nét bút tím. Linh định mang sổ ra quầy, nhưng nhìn thấy một bạn đang cúi tìm dưới bàn bên cạnh. Bạn ấy nhận lại sổ, lật ngay đến trang sơ đồ rồi cười.'],
+  ['lantern', 'Truyện ngắn · Đêm mất điện', 'Điện tắt ngay khi cả nhà đặt mâm. Đứa út mang đèn pin soi vào nồi canh, làm hơi nước trắng lên như khói sân khấu. Mẹ sực nhớ ngoài hiên còn một chiếc đèn dầu nên nhờ nó đi tìm. Đến lúc có điện trở lại, mấy người vẫn ngồi ăn trong quầng sáng nhỏ.'],
+  ['empty-room', 'Cảm xúc · Xa nhà', 'Lúc dọn phòng, tôi để chừa một khoảng trên giá sách cho mấy thứ sẽ mang lên sau. Một tháng trôi qua, khoảng trống vẫn còn. Tối nào gọi về nhà, tôi cũng hứa lần tới sẽ đem nốt đồ. Thật ra tôi muốn có một lý do để cuối tuần lại lên xe về.'],
+  ['late-letter', 'Thư · Tình bạn', 'Bạn thân mến, thư bạn đến vào đúng hôm mưa nên tôi đọc bên cửa sổ. Cây khế trước sân đã bị đốn, nhưng chiếc ghế đá vẫn nguyên. Nếu dịp tới bạn qua, cứ hỏi nhà cuối đường có mái ngói thấp. Tôi thường đi sớm, đến trưa thì về, nên bạn đến ăn cơm với tôi nhé.'],
+  ['aunt-letter', 'Thư · Gia đình', 'Dì ơi, con đã nhận được túi lạc dì gửi. Chỗ ở mới không có bếp to, con chia cho hai bạn cùng phòng mỗi người một ít rồi rang phần còn lại. Tuần tới con mới được nghỉ. Nếu trời không mưa, thứ bảy con sẽ về sớm để đi chợ với dì.'],
+  ['morning-verse', 'Thơ ngắn · Buổi sớm', 'Sương còn níu ngọn tre thưa\nBờ ao giữ chút gió vừa qua đêm\nAi đi bỏ tiếng guốc mềm\nCon đường nằm đợi bên thềm nắng lên\nMái nhà chợt sáng một bên\nNgười qua ngõ nhỏ quên tên con đường.'],
+  ['autumn-verse', 'Thơ ngắn · Mùa thu', 'Một vệt mây ngang chiều xuống thấp\nBóng cây nghiêng nhẹ ở đầu sân\nChén trà vừa cạn bên trang vở\nTiếng lá ngoài hiên rụng rất gần\nGấp cuốn sách thơ còn đọc dở\nNgỡ người vừa gọi ở ngoài sân.'],
+  ['river-verse', 'Thơ ngắn · Dòng sông', 'Sông mang chiếc lá qua làng\nMang theo một buổi chiều vàng chưa tắt\nCon đò bỏ neo trong mắt\nCủa người đứng dưới hàng tre đợi về\nChợ tan, hương bưởi còn kề\nMột vầng trăng nhỏ dưới bề nước trong.'],
+  ['friend-verse', 'Thơ ngắn · Bạn cũ', 'Bạn đến vừa khi nắng rút sân\nTay không, chỉ mang theo bụi đường\nTôi mở cửa, nồi cơm vừa chín\nHai người ngồi kể chuyện tha hương\nĐến khi ngọn đèn dầu cháy cạn\nMới hay trăng đã sáng sau vườn.'],
+  ['plant-verse', 'Thơ ngắn · Chậu lá', 'Chậu lá đặt gần cửa sổ\nMỗi chiều nghiêng hẳn về bên có nắng\nTôi xoay chậu đi một vòng\nSáng mai lá lại tìm đường cũ\nCó những điều chẳng cần lên tiếng\nVẫn bền bỉ nói mình muốn sống ra sao.'],
+  ['learn', 'Nghị luận · Cách học', 'Có người cho rằng đọc nhiều tức là học được nhiều. Thực ra, nếu hết trang này sang trang khác mà không dừng lại hỏi một điều gì, những chữ vừa đọc rất chóng phai. Khi đọc xong một đoạn, thử cất sách đi và kể lại ý chính. Ta sẽ biết chỗ nào mình còn chưa hiểu.'],
+  ['argument', 'Nghị luận · Lắng nghe', 'Trong một buổi bàn bạc, không phải ai nói sau cũng chỉ nhắc lại ý người trước. Người im lặng lâu có khi đang nghĩ đến một chỗ mà cả nhóm bỏ qua. Vì thế, trước lúc quyết định, nên cho từng người nói một lần. Ta có thể không theo ý họ, nhưng ít nhất hiểu vì sao.'],
+  ['repair', 'Nghị luận · Sửa chữa đồ dùng', 'Giá một món đồ dễ nhớ, còn công gìn giữ nó thường bị quên. Một chiếc túi may lại đường chỉ có thể dùng thêm vài mùa. Việc sửa đồ chẳng phải lúc nào cũng rẻ hơn mua mới, nhưng nó buộc ta nhìn rõ mình đang thay một bộ phận hay đang bỏ cả một vật vẫn còn tốt.'],
+  ['volunteer', 'Bài đăng · Hoạt động sinh viên', 'Chiều thứ sáu tụi mình dọn kho đạo cụ của câu lạc bộ. Ai có kéo hoặc băng keo giấy thì mang giúp một ít. Bọn mình đã chia ba nhóm nên bạn đi trễ vẫn tham gia được. Nếu đang giữ đồ mượn từ đợt trước, cứ để vào thùng cạnh cửa và nhớ ghi tên món đồ.'],
+  ['market-post', 'Bài đăng · Trao đổi sách', 'Mình muốn đổi hai cuốn sách đã đọc lấy một cuốn truyện ngắn. Bìa của một cuốn bị gập góc, ruột còn sạch và không ghi chú. Chiều thứ tư mình học ở khu A, có thể đem sách xuống sảnh sau tiết cuối. Bạn nào muốn xem trước thì mình chụp thêm vài trang.'],
+  ['meeting', 'Email · Học nhóm', 'Chào cả nhóm, phòng thảo luận đã được đặt từ bốn đến năm giờ chiều mai. Mọi người mang theo phần tài liệu đang đọc, chưa cần làm slide. Mình sẽ dành mười phút đầu để chốt câu hỏi chính, sau đó mới chia việc. Ai đến muộn cứ báo để mình gửi phần ghi chú.'],
+  ['loan', 'Email · Thư viện', 'Chào anh, em đã tìm lại được cuốn sách đăng ký trả hôm qua. Sách nằm trong túi tài liệu của nhóm, bìa và các trang vẫn nguyên. Sáng mai em có tiết ở tòa đối diện thư viện nên em sẽ mang qua trước giờ học. Cảm ơn anh đã nhắc để em kiểm tra lại.'],
+  ['pouch', 'Giới thiệu đồ dùng · Túi vải', 'Chiếc túi này dành cho những ngày chỉ cần mang một cuốn sổ và vài món nhỏ. Ngăn ngoài đặt vừa thẻ xe, ngăn chính đủ rộng để bỏ một chai nước đứng. Mép quai được khâu hai lượt. Vải có thể giặt tay và hơi nhăn sau khi phơi, nhất là ở phần đáy túi.'],
+  ['clip', 'Giới thiệu đồ dùng · Kẹp giấy', 'Kẹp có hai mặt phẳng và một lò xo nhỏ, giữ khoảng mười lăm tờ giấy mỏng mà không cần bấm lỗ. Phần tay cầm gập xuống nên khi cất vào cặp không chiếm nhiều chỗ. Bề mặt hơi nhám, tiện tháo kẹp khi tay còn dính mực hoặc vừa rửa xong.'],
+  ['campus', 'Đời sống sinh viên · Ngày đi học', 'Hôm đầu chuyển sang khu giảng đường mới, tôi vào nhầm lớp rồi ngồi im suốt mấy phút vì tưởng cả phòng đi sớm. Một bạn đến bên hỏi tôi có cần xem lịch không. Hóa ra lớp tôi ở tầng trên. Từ đó tôi nhận ra nhiều chuyện ngượng ngùng có thể kết thúc chỉ bằng một câu hỏi.'],
+] as const
+
+export const aiTextQuestions: Question[] = samples.map(([id, topic, content]) => ({
+  id: 'ai-text-' + id,
+  type: 'text',
+  topic,
+  content,
+  correctAnswer: 'ai',
+  source: 'Codex, bộ mẫu viết cho AI SMART',
+  explanation: 'Đoạn này được Codex tạo trực tiếp theo chủ đề. Nhãn dựa trên quy trình tạo, không dựa vào văn phong.',
+  provenance: 'Đầu ra từ phiên mở rộng ngân hàng AI SMART, tạo mới từ chủ đề và thể loại ghi trên mẫu.',
+  license: 'Đầu ra dùng cho dự án theo Điều khoản sử dụng OpenAI',
+}))
